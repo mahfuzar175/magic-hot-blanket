@@ -2102,7 +2102,7 @@
             Magic Hot Blanket
           </h1>
         </div>
-        <p class="sub">ঠান্ডা বিছানায় কষ্ট? মাত্র 3 সেকেন্ডেই উষ্ণ আরাম!</p>
+        <p class="sub">ঠান্ডা বিছানায় কষ্ট? অল্প সময়েই উষ্ণ আরাম!</p>
         <div class="video">
           <canvas id="vglow" aria-hidden="true"></canvas>
           <video id="video" autoplay muted playsinline preload="auto"></video>
@@ -2161,7 +2161,7 @@
         <div class="card">
           <h2>কেন Magic Hot Blanket নিবেন?</h2>
           <ul class="checks">
-            <li>মাত্র 3 সেকেন্ডে গরম হয়, সারা বিছানায় সমান উষ্ণতা ছড়ায়।</li>
+            <li>খুব দ্রুত গরম হয়, কম সময়ের মধ্যেই সারা বিছানায় সমান উষ্ণতা ছড়ায়।</li>
             <li>
               Body Zone 45°C ও Foot Zone 55°C শরীর ও পা দুটোই একসাথে উষ্ণ করে।
             </li>
@@ -2218,7 +2218,7 @@
                 <li>150 x 90 cm</li>
                 <li>Single Controller</li>
                 <li>6 Heat Levels</li>
-                <li>3 Sec Heating</li>
+                <li>Fast Heating</li>
               </ul>
               <div class="price">৳3,499<del class="old">৳4,299</del></div>
               <div class="pbtns">
@@ -2265,7 +2265,7 @@
                 <li>150 x 180 cm</li>
                 <li>Dual Control</li>
                 <li>6 Heat / Side</li>
-                <li>3 Sec Heating</li>
+                <li>Fast Heating</li>
               </ul>
               <div class="price">৳5,599<del class="old">৳6,599</del></div>
               <div class="pbtns">
@@ -2330,8 +2330,8 @@
         <h3>Product Highlights</h3>
         <ul class="checks">
           <li>
-            <b>Fast Heating:</b> মাত্র 3 সেকেন্ডে গরম হয়, সারা বিছানায় সমান
-            উষ্ণতা ছড়ায়।
+            <b>Fast Heating:</b> খুব দ্রুত গরম হয়, কম সময়ের মধ্যেই সারা বিছানায়
+            সমান উষ্ণতা ছড়ায়।
           </li>
           <li>
             <b>Body &amp; Foot Heating:</b> Body Zone 45°C ও Foot Zone 55°C — পা
@@ -2480,7 +2480,7 @@
             <b>Body &amp; Foot Heating:</b> Body Zone 45°C ও Foot Zone 55°C,
             শরীর ও পা দুটোই একসাথে উষ্ণ করে।
           </li>
-          <li><b>Fast Heating:</b> মাত্র 3 সেকেন্ডে গরম হয়।</li>
+          <li><b>Fast Heating:</b> খুব দ্রুত গরম হয়, কম সময়ের মধ্যেই উষ্ণতা ছড়ায়।</li>
           <li>
             <b>6 Heat Settings Per Side:</b> প্রতিটি পাশে 35°C – 55°C পর্যন্ত
             6টি করে তাপমাত্রার অপশন।
@@ -2898,7 +2898,7 @@
         contactWhatsapp: "8801894842442", // Contact us -> WhatsApp বাটন
         orderEndpoint: "", // অথবা আপনার order API / Google Apps Script URL
         videoUrl:
-          "https://video.biddabariit.com/hls/Prodhan_video/hot_blanket_video/master.m3u8",
+          "https://video.biddabariit.com/hls/Prodhan_video/electric_hot_blanket_video/master.m3u8",
         deliveryInside: 60, // ঢাকার ভিতরে ডেলিভারি চার্জ
         deliveryOutside: 110, // ঢাকার বাহিরে ডেলিভারি চার্জ
       };
@@ -2932,7 +2932,8 @@
       const added = new Set();
       const syncCart = () =>
         document.querySelectorAll(".cart-row [data-pick]").forEach((a) => {
-          const on = added.has(a.dataset.pick);
+          // কার্ড/পপআপের বাটন সবসময় ফর্মের চেকবক্সের সাথে মিলবে (ডিফল্টে টিক থাকা পণ্যসহ)
+          const on = selected().includes(a.dataset.pick);
           a.classList.toggle("added", on);
           a.querySelector("use").setAttribute(
             "href",
@@ -3154,6 +3155,7 @@
         }),
       );
 
+      syncCart(); // পেজ লোডেই কার্ড ও পপআপের বাটন মিলিয়ে নেবে
       document.querySelectorAll("[data-call]").forEach((a) => {
         a.href = CONFIG.phone ? "tel:" + CONFIG.phone : "#order";
       });
