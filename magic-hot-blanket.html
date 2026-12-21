@@ -2029,6 +2029,35 @@
         .contact-pop { bottom: calc(146px + env(safe-area-inset-bottom, 0px)); }
         footer { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
       }
+
+      /* ===== মোবাইলে কার্ট বাটন (কার্টে যুক্ত হয়েছে + ডিলিট) fix ===== */
+      .cart-row .btn {
+        white-space: nowrap;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+      .cart-row .cart-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      @media (max-width: 760px) {
+        .pcard .cart-row { gap: 6px; }
+        .pcard .cart-row .btn {
+          font-size: 0.85rem;
+          gap: 4px;
+          padding: 10px 4px;
+        }
+        .pcard .cart-del { width: 38px; }
+      }
+      @media (max-width: 400px) {
+        .pcard .cart-row .btn {
+          font-size: 0.76rem;
+          gap: 3px;
+          padding: 10px 2px;
+        }
+        .pcard .cart-row .icon { font-size: 0.9em; }
+        .pcard .cart-del { width: 34px; font-size: 1.05rem; }
+      }
     </style>
   </head>
   <body>
