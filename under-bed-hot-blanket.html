@@ -2072,6 +2072,38 @@
     white-space: nowrap; /* "Return policy" ভেঙে দুই লাইনে যাবে না */
   }
 }
+footer a {
+        display: inline-block;
+        position: relative;
+        padding-bottom: 4px;
+      }
+      footer a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: #fff;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+      }
+      footer a:hover,
+      footer a:focus-visible {
+        color: #fff;
+      }
+      footer a:hover::after,
+      footer a:focus-visible::after {
+        transform: scaleX(1);
+      }
+      footer a.site-link {
+        margin-right: 0;
+        padding-bottom: 0;
+      }
+      footer a.site-link::after {
+        display: none;
+      }
     </style>
   </head>
   <body>
@@ -2885,7 +2917,16 @@
 
     <footer>
       <div class="wrap">
-        <div>© <span id="year">2026</span> prodhan.com. All rights reserved.</div>
+        <div>
+  © <span id="year">2026</span>
+  <a
+    class="site-link"
+    href="https://www.prodhan.com"
+    target="_blank"
+    rel="noopener"
+    >prodhan.com</a
+  >. All rights reserved.
+</div>
         <div>
           <a
             href="https://www.prodhan.com/privacy-policy"
