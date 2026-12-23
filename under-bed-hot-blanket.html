@@ -151,7 +151,7 @@
       .video {
         max-width: 770px;
         margin: 0 auto;
-        aspect-ratio: 16/9;
+        aspect-ratio: var(--vr, 16 / 9);
         border: 3px solid var(--orange);
         border-radius: 10px;
         overflow: hidden;
@@ -161,7 +161,7 @@
         width: 100%;
         height: 100%;
         background: #000;
-        object-fit: contain;
+        object-fit: cover;
       }
 
       /* Image placeholders */
@@ -963,6 +963,26 @@
         justify-content: space-between;
         gap: 12px;
       }
+      @media (max-width: 1024px) {
+        footer .wrap {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        footer .wrap > div {
+          width: 100%;
+        }
+        footer .wrap > div:last-child {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px 14px;
+        }
+        footer .wrap > div:last-child a {
+          margin: 0;
+          white-space: nowrap;
+        }
+      }
       footer a {
         color: #fff;
         text-decoration: none;
@@ -1332,6 +1352,9 @@
         .wrap {
           padding: 0 12px;
         }
+        .why-card > h2 {
+          font-size: 1.4rem;
+        }
         section {
           padding: 16px 0;
         }
@@ -1695,6 +1718,10 @@
         opacity: 1;
         pointer-events: auto;
       }
+      .details-player.ctl .vc {
+        opacity: 1;
+        pointer-events: auto;
+      }
       .vc button {
         display: grid;
         place-items: center;
@@ -1767,7 +1794,9 @@
         background: #fff;
       }
       .video:fullscreen,
-      .video:-webkit-full-screen {
+      .video:-webkit-full-screen,
+      .details-player:fullscreen,
+      .details-player:-webkit-full-screen {
         max-width: none;
         width: 100%;
         height: 100%;
@@ -1832,11 +1861,9 @@
         transform: scale(1.3);
         pointer-events: none;
       }
-      /* ছোট ডিভাইসে আভা নেই, বক্স ভিডিওর আসল মাপে ফুল */
+      /* সব স্ক্রিনে ভিডিওর নিজস্ব অনুপাত; ছোট ডিভাইসে আভা নেই */
       @media (max-width: 760px) {
         #vglow { display: none; }
-        .video { aspect-ratio: var(--vr, 16 / 9); }
-        .video video { object-fit: cover; }
       }
       h2 { color: var(--navy); }
       h2::after {
@@ -2104,6 +2131,116 @@ footer a {
       footer a.site-link::after {
         display: none;
       }
+      /* ===== Why section: লেখা + ভিডিও ===== */
+      .why:has(.why-video:not([hidden])) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        align-items: center;
+      }
+      .why > div {
+        min-width: 0;
+      }
+      @media (max-width: 1024px) {
+        .why:has(.why-video:not([hidden])) {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* ===== Why section: টাইমলাইন ডিজাইন ===== */
+      .why-card {
+        background: #fff;
+        border: 2px solid var(--navy);
+        border-radius: 24px;
+        padding: 0;
+        overflow: hidden;
+      }
+      .why-card h2 {
+        margin: 0;
+        padding: 20px 16px;
+        background: var(--navy);
+        color: #fff;
+      }
+      .why-card h2::after { display: none; }
+      .why-card .why:has(.why-video:not([hidden])) { gap: 0; align-items: stretch; }
+      .why-card .why-text { padding: 26px 24px; }
+      .why-card .why-video {
+        order: -1;
+        display: grid;
+        align-content: center;
+        padding: 22px;
+        background: var(--peach);
+      }
+      .why-card .why-video[hidden] { display: none; }
+      .details-player {
+        position: relative;
+        width: 100%;
+        aspect-ratio: var(--details-ratio, 16 / 9);
+        overflow: hidden;
+        border-radius: 14px;
+        background: #000;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+      }
+      .details-player video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .why-card .checks li {
+        margin: 0;
+        padding: 0 0 20px 40px;
+        background: none;
+        border-radius: 0;
+        font-size: 1rem;
+      }
+      .why-card .checks li:hover { background: none; translate: none; }
+      .why-card .checks li::before {
+        content: "";
+        left: 2px;
+        top: 4px;
+        width: 18px;
+        height: 18px;
+        background: #fff;
+        border: 5px solid var(--ember);
+      }
+      .why-card .checks li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: 24px;
+        bottom: -2px;
+        border-left: 2px dashed var(--orange);
+      }
+      @media (max-width: 760px) {
+        .why-card { padding: 0; border-radius: 18px; }
+        .why-card h2 { padding: 14px 10px; }
+        .why-card .why-text { padding: 18px 12px; }
+        .why-card .why-video { padding: 10px; }
+        .why-card .checks li { font-size: 0.93rem; padding-left: 34px; }
+      }
+      /* Why section: বড় স্ক্রিনে উপরে ফাঁকা, বাটন নিচে */
+      @media (min-width: 1025px) {
+        .why-card .why-text {
+          display: flex;
+          flex-direction: column;
+          padding: 40px 24px 28px;
+        }
+        .why-card .checks {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+        }
+        .why-card .checks li:not(:last-child) { flex: 1 0 auto; }
+        .why-card .why-text .btns { margin-top: 28px; }
+      }
+      /* Desktop-এও ভিডিওর আসল অনুপাত বজায় থাকবে */
+      @media (min-width: 1025px) {
+        .why-card .why-video:not([hidden]) {
+          display: block;
+          position: relative;
+          padding: 22px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2233,35 +2370,65 @@ footer a {
     <!-- ===== WHY ===== -->
     <section>
       <div class="wrap">
-        <div class="card">
+        <div class="card why-card">
           <h2>কেন Under Bed Hot Blanket নিবেন?</h2>
-          <ul class="checks">
-            <li>খুব দ্রুত গরম হয়, কম সময়ের মধ্যেই সারা বিছানায় সমান উষ্ণতা ছড়ায়।</li>
-            <li>
-              Body Zone 45°C ও Foot Zone 55°C শরীর ও পা দুটোই একসাথে উষ্ণ করে।
-            </li>
-            <li>
-              35°C – 55°C পর্যন্ত 6টি হিট লেভেল থেকে পছন্দ করুন আপনার আরামের
-              মাত্রা।
-            </li>
-            <li>
-              Timer সেট করলে নির্দিষ্ট সময়ে নিজে নিজে বন্ধ হয়ে যাবে (Double-এ 2h /
-              4h / 8h / 12h)।
-            </li>
-            <li>
-              Auto Power Cut-off, Overheating Protection ও 6-Layer Safety
-              সিস্টেম।
-            </li>
-          </ul>
-          <div class="btns">
-            <a class="btn btn-call" data-call
-              ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg
-              >কল করুন</a
-            >
-            <a class="btn btn-order anim-shake" href="#order"
-              ><svg class="icon" aria-hidden="true"><use href="#i-cart" /></svg
-              >অর্ডার করুন</a
-            >
+          <div class="why">
+            <div class="why-text">
+              <ul class="checks">
+                <li>খুব দ্রুত গরম হয়, কম সময়ের মধ্যেই সারা বিছানায় সমান উষ্ণতা ছড়ায়।</li>
+                <li>
+                  Body Zone 45°C ও Foot Zone 55°C শরীর ও পা দুটোই একসাথে উষ্ণ করে।
+                </li>
+                <li>
+                  35°C – 55°C পর্যন্ত 6টি হিট লেভেল থেকে পছন্দ করুন আপনার আরামের
+                  মাত্রা।
+                </li>
+                <li>
+                  Timer সেট করলে নির্ধারিত সময়ে স্বয়ংক্রিয়ভাবে বন্ধ হবে (2h / 4h / 8h / 12h)।
+                </li>
+                <li>
+                  Auto Power Cut-off, Overheat Protection ও 6-Layer Safety।
+                </li>
+                <li>Double সাইজে Dual Control দুজনের জন্য আলাদা তাপমাত্রা নিয়ন্ত্রণ।</li>
+                <li>Smart LED Controller দিয়ে খুব সহজেই হিট লেভেল ও টাইমার নিয়ন্ত্রণ করুন।</li>
+                <li>নরম ও আরামদায়ক প্রিমিয়াম ফ্যাব্রিক।</li>
+                <li>দুটি সাইজ: Single (150 x 90 cm) ও Double (150 x 180 cm)।</li>
+              </ul>
+              <div class="btns">
+                <a class="btn btn-call" data-call
+                  ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg
+                  >কল করুন</a
+                >
+                <a class="btn btn-order anim-shake" href="#order"
+                  ><svg class="icon" aria-hidden="true"><use href="#i-cart" /></svg
+                  >অর্ডার করুন</a
+                >
+              </div>
+            </div>
+            <div class="why-video" id="detailsVideo" hidden>
+              <div class="details-player">
+                <video id="video2" playsinline preload="metadata"></video>
+                <button type="button" class="sound-btn" id="detailsSoundBtn">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mute" /></svg
+                  >সাউন্ড চালু করুন
+                </button>
+                <div class="vc" id="detailsVc">
+                  <button type="button" id="detailsVcPlay" aria-label="প্লে / পজ">
+                    <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>
+                  </button>
+                  <span class="vc-time" id="detailsVcTime">0:00 / 0:00</span>
+                  <span class="vc-gap"></span>
+                  <button type="button" id="detailsVcMute" aria-label="মিউট / আনমিউট">
+                    <svg class="icon" aria-hidden="true"><use href="#i-mute" /></svg>
+                  </button>
+                  <input type="range" id="detailsVol" class="vc-vol" min="0" max="1" step="0.05" value="0" aria-label="ভলিউম" />
+                  <button type="button" id="detailsVcFs" aria-label="ফুলস্ক্রিন">
+                    <svg class="icon" aria-hidden="true"><use href="#i-fs" /></svg>
+                  </button>
+                  <input type="range" id="detailsVcSeek" class="vc-seek" min="0" max="1000" value="0" aria-label="ভিডিও সময়" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2986,8 +3153,9 @@ footer a {
         whatsapp: "", // যেমন "8801XXXXXXXXX" (অর্ডার WhatsApp-এ যাবে)
         contactWhatsapp: "8801894842442", // Contact us -> WhatsApp বাটন
         orderEndpoint: "", // অথবা আপনার order API / Google Apps Script URL
-        videoUrl:
-          "https://video.biddabariit.com/hls/Prodhan_video/under-bed-hot-blanket/master.m3u8",
+        heroVideoUrl: "https://video.biddabariit.com/hls/Prodhan_video/under-bed-hot-blanket-video-hero/master.m3u8", // ১ম সেকশন (হিরো): নতুন ভিডিওর লিংক (.m3u8 বা .mp4)
+        detailsVideoUrl:
+          "https://video.biddabariit.com/hls/Prodhan_video/under-bed-hot-blanket/master.m3u8", // ২য় সেকশন: প্রোডাক্ট ডিটেইলস
         deliveryInside: 60, // ঢাকার ভিতরে ডেলিভারি চার্জ
         deliveryOutside: 110, // ঢাকার বাহিরে ডেলিভারি চার্জ
       };
@@ -3270,6 +3438,101 @@ footer a {
 
       // HLS video player
       const video = $("video");
+      const setupPlayerControls = ({ video, box, soundButton, playButton, timeLabel, muteButton, volume, seek, fullscreenButton }) => {
+        const setV = (el) =>
+          el.style.setProperty("--v", (el.value / el.max) * 100 + "%");
+        const setIcon = (el, name) =>
+          el.querySelector("use").setAttribute("href", "#i-" + name);
+        const syncSound = () => {
+          soundButton.hidden = !video.muted;
+          volume.value = video.muted ? 0 : video.volume;
+          setV(volume);
+          setIcon(muteButton, video.muted ? "mute" : "vol");
+        };
+        const togglePlay = () =>
+          video.paused || video.ended
+            ? video.play().catch(() => {})
+            : video.pause();
+        const fmt = (t) =>
+          isFinite(t)
+            ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0")
+            : "0:00";
+        let seeking = false;
+        const showTime = () =>
+          (timeLabel.textContent = fmt(video.currentTime) + " / " + fmt(video.duration));
+        const syncTime = () => {
+          showTime();
+          if (!seeking && video.duration) {
+            seek.value = (video.currentTime / video.duration) * 1000;
+            setV(seek);
+          }
+        };
+
+        volume.addEventListener("input", () => {
+          video.volume = Number(volume.value);
+          video.muted = video.volume === 0;
+          setV(volume);
+        });
+        soundButton.addEventListener("click", () => {
+          video.muted = false;
+          video.volume = 1;
+          video.play().catch(() => {});
+        });
+        muteButton.addEventListener("click", () => {
+          if (video.muted && video.volume === 0) video.volume = 1;
+          video.muted = !video.muted;
+        });
+        video.addEventListener("volumechange", syncSound);
+        syncSound();
+
+        playButton.addEventListener("click", togglePlay);
+        ["play", "pause", "ended"].forEach((ev) =>
+          video.addEventListener(ev, () =>
+            setIcon(playButton, video.paused || video.ended ? "play" : "pause"),
+          ),
+        );
+        ["timeupdate", "loadedmetadata", "durationchange"].forEach((ev) =>
+          video.addEventListener(ev, syncTime),
+        );
+        seek.addEventListener("input", () => {
+          seeking = true;
+          setV(seek);
+          if (video.duration) video.currentTime = (seek.value / 1000) * video.duration;
+          showTime();
+        });
+        seek.addEventListener("change", () => (seeking = false));
+        fullscreenButton.addEventListener("click", () => {
+          const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+          if (fsEl)
+            (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+          else if (box.requestFullscreen) box.requestFullscreen();
+          else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+          else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+        });
+
+        let timer;
+        let tapHidden = false;
+        const showControls = () => {
+          box.classList.add("ctl");
+          clearTimeout(timer);
+          if (!video.paused && !video.ended)
+            timer = setTimeout(() => box.classList.remove("ctl"), 3000);
+        };
+        box.addEventListener("pointerdown", (event) => {
+          tapHidden = event.pointerType === "touch" && !box.classList.contains("ctl");
+        }, true);
+        ["pointermove", "pointerdown", "keydown"].forEach((ev) =>
+          box.addEventListener(ev, showControls, { passive: true }),
+        );
+        ["play", "pause", "ended", "seeked"].forEach((ev) =>
+          video.addEventListener(ev, showControls),
+        );
+        video.addEventListener("click", () => {
+          if (tapHidden) return (tapHidden = false);
+          togglePlay();
+        });
+        showControls();
+      };
       // ভিডিওর পাশের ফাঁকা অংশে ঝাপসা আভা
       {
         const setRatio = () => {
@@ -3297,126 +3560,25 @@ footer a {
       // অটোপ্লে: ব্রাউজার শুধু মিউট অবস্থায় অটোপ্লে করতে দেয়
       video.muted = true;
       const tryPlay = () => video.play().catch(() => {});
-      // "সাউন্ড চালু করুন" বাটন: মিউট থাকলে দেখাবে, চালু হলে লুকাবে
-      const soundBtn = $("soundBtn");
-      const vol = $("vol");
-      const seek = $("vcSeek");
       const box = video.parentNode;
-      const setV = (el) =>
-        el.style.setProperty("--v", (el.value / el.max) * 100 + "%");
-      const setIcon = (id, name) =>
-        $(id)
-          .querySelector("use")
-          .setAttribute("href", "#i-" + name);
-      const syncSound = () => {
-        soundBtn.hidden = !video.muted;
-        vol.value = video.muted ? 0 : video.volume;
-        setV(vol);
-        setIcon("vcMute", video.muted ? "mute" : "vol");
-      };
-      vol.addEventListener("input", () => {
-        video.volume = +vol.value;
-        video.muted = +vol.value === 0;
-        setV(vol);
+      setupPlayerControls({
+        video,
+        box,
+        soundButton: $("soundBtn"),
+        playButton: $("vcPlay"),
+        timeLabel: $("vcTime"),
+        muteButton: $("vcMute"),
+        volume: $("vol"),
+        seek: $("vcSeek"),
+        fullscreenButton: $("vcFs"),
       });
-      soundBtn.addEventListener("click", () => {
-        video.muted = false;
-        video.volume = 1;
-        video.play().catch(() => {});
-      });
-      $("vcMute").addEventListener("click", () => {
-        if (video.muted && video.volume === 0) video.volume = 1;
-        video.muted = !video.muted;
-      });
-      video.addEventListener("volumechange", syncSound);
-      syncSound();
-
-      // প্লে/পজ, সময়, সিক বার, ফুলস্ক্রিন
-      const fmt = (t) =>
-        isFinite(t)
-          ? Math.floor(t / 60) +
-            ":" +
-            String(Math.floor(t % 60)).padStart(2, "0")
-          : "0:00";
-      const togglePlay = () =>
-        video.paused || video.ended
-          ? video.play().catch(() => {})
-          : video.pause();
-      let seeking = false;
-      const showTime = () =>
-        ($("vcTime").textContent =
-          fmt(video.currentTime) + " / " + fmt(video.duration));
-      const syncTime = () => {
-        showTime();
-        if (!seeking && video.duration) {
-          seek.value = (video.currentTime / video.duration) * 1000;
-          setV(seek);
-        }
-      };
-      $("vcPlay").addEventListener("click", togglePlay);
-      ["play", "pause", "ended"].forEach((ev) =>
-        video.addEventListener(ev, () =>
-          setIcon("vcPlay", video.paused || video.ended ? "play" : "pause"),
-        ),
-      );
-      ["timeupdate", "loadedmetadata", "durationchange"].forEach((ev) =>
-        video.addEventListener(ev, syncTime),
-      );
-      seek.addEventListener("input", () => {
-        seeking = true;
-        setV(seek);
-        if (video.duration)
-          video.currentTime = (seek.value / 1000) * video.duration;
-        showTime();
-      });
-      seek.addEventListener("change", () => (seeking = false));
-      $("vcFs").addEventListener("click", () => {
-        const fsEl =
-          document.fullscreenElement || document.webkitFullscreenElement;
-        if (fsEl)
-          (document.exitFullscreen || document.webkitExitFullscreen).call(
-            document,
-          );
-        else if (box.requestFullscreen) box.requestFullscreen();
-        else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
-        else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); // iPhone
-      });
-
-      // কন্ট্রোল: নড়াচড়া/ট্যাপে দেখাবে, প্লে চলাকালীন ৩ সেকেন্ড পর সব একসাথে লুকাবে, পজ থাকলে থাকবে
-      {
-        let t,
-          tapHidden = false;
-        const showCtl = () => {
-          box.classList.add("ctl");
-          clearTimeout(t);
-          if (!video.paused && !video.ended)
-            t = setTimeout(() => box.classList.remove("ctl"), 3000);
-        };
-        box.addEventListener(
-          "pointerdown",
-          (e) => {
-            tapHidden =
-              e.pointerType === "touch" && !box.classList.contains("ctl");
-          },
-          true,
-        );
-        ["pointermove", "pointerdown", "keydown"].forEach((ev) =>
-          box.addEventListener(ev, showCtl, { passive: true }),
-        );
-        ["play", "pause", "ended", "seeked"].forEach((ev) =>
-          video.addEventListener(ev, showCtl),
-        );
-        // ভিডিওতে ক্লিক = প্লে/পজ; টাচে কন্ট্রোল লুকানো থাকলে প্রথম ট্যাপে শুধু কন্ট্রোল আসবে
-        video.addEventListener("click", () => {
-          if (tapHidden) return (tapHidden = false);
-          togglePlay();
-        });
-        showCtl();
-      }
       const videoFail = () => {
         $("videoError").hidden = false;
       };
-      if (window.Hls && Hls.isSupported()) {
+      // নতুন লিংক না দেওয়া পর্যন্ত হিরোতে আগের ভিডিওই চলবে
+      const heroUrl = CONFIG.heroVideoUrl || CONFIG.detailsVideoUrl;
+      const isHls = heroUrl.includes(".m3u8");
+      if (isHls && window.Hls && Hls.isSupported()) {
         const hls = new Hls();
         hls.on(Hls.Events.ERROR, (_, data) => {
           if (data.fatal) {
@@ -3425,12 +3587,12 @@ footer a {
           }
         });
         hls.on(Hls.Events.MANIFEST_PARSED, tryPlay);
-        hls.loadSource(CONFIG.videoUrl);
+        hls.loadSource(heroUrl);
         hls.attachMedia(video);
-      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      } else if (!isHls || video.canPlayType("application/vnd.apple.mpegurl")) {
         video.addEventListener("error", videoFail);
         video.addEventListener("loadedmetadata", tryPlay);
-        video.src = CONFIG.videoUrl;
+        video.src = heroUrl;
       } else {
         videoFail();
       }
@@ -3631,6 +3793,64 @@ footer a {
             el.classList.add("reveal");
             io.observe(el);
           });
+      }
+
+      // ===== Product details video =====
+      if (CONFIG.heroVideoUrl && CONFIG.detailsVideoUrl) {
+        const sec = $("detailsVideo");
+        const v2 = $("video2");
+        const playerBox = v2.parentElement;
+        const detailsVol = $("detailsVol");
+        const url = CONFIG.detailsVideoUrl;
+        sec.hidden = false;
+        v2.muted = true;
+        setupPlayerControls({
+          video: v2,
+          box: playerBox,
+          soundButton: $("detailsSoundBtn"),
+          playButton: $("detailsVcPlay"),
+          timeLabel: $("detailsVcTime"),
+          muteButton: $("detailsVcMute"),
+          volume: detailsVol,
+          seek: $("detailsVcSeek"),
+          fullscreenButton: $("detailsVcFs"),
+        });
+        v2.addEventListener("loadedmetadata", () => {
+          if (v2.videoWidth) {
+            const ratio = v2.videoWidth + " / " + v2.videoHeight;
+            playerBox.style.setProperty("--details-ratio", ratio);
+            playerBox.style.aspectRatio = ratio;
+          }
+        });
+
+        const load = () => {
+          if (url.includes(".m3u8") && window.Hls && Hls.isSupported()) {
+            const h = new Hls();
+            h.loadSource(url);
+            h.attachMedia(v2);
+          } else {
+            v2.src = url;
+          }
+        };
+
+        // ভিডিওর কাছে স্ক্রল করলে তবেই লোড হবে
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (list) => {
+              if (!list.some((x) => x.isIntersecting)) return;
+              load();
+              io.disconnect();
+            },
+            { rootMargin: "300px" },
+          );
+          io.observe(sec);
+        } else {
+          load();
+        }
+
+        // একটা চললে অন্যটা থামবে
+        v2.addEventListener("play", () => video.pause());
+        video.addEventListener("play", () => v2.pause());
       }
 
       summary();
